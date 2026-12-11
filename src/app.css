@@ -1,0 +1,446 @@
+/* ==========================================================================
+   INDAH BAKERY — LUXURY DESIGN SYSTEM & GLOBAL STYLES
+   ========================================================================== */
+
+:root {
+  /* Color Palette — Artisanal Patisserie Palette */
+  --color-bg: #FCFAF6;
+  --color-bg-secondary: #F6F1E8;
+  --color-bg-card: #FFFFFF;
+  --color-surface-hover: #FBF7F0;
+  
+  --color-primary-dark: #24140C;     /* Deep roasted espresso */
+  --color-primary-darker: #1A0D07;   /* Rich dark cacao */
+  --color-primary: #3D2214;          /* Warm artisan roast */
+  --color-secondary: #F3EBDD;        /* Warm vanilla cream */
+  --color-cream-soft: #F9F5EE;       /* Delicate flour dust */
+  
+  --color-accent: #C87A3E;           /* Golden baked crust / warm caramel */
+  --color-accent-hover: #AE6228;     /* Deep amber */
+  --color-accent-light: #FBEFE4;     /* Soft warm apricot wash */
+  --color-accent-gold: #D4A373;      /* Honey glazes */
+  --color-gold-star: #E09F3E;        /* Warm gold accents */
+  
+  --color-text-main: #271911;        /* Espresso black for ultra-crisp reading */
+  --color-text-muted: #6E5C51;       /* Warm oat-brown secondary text */
+  --color-text-light: #9B897D;       /* Delicate warm gray */
+  --color-border: #E8DFD1;           /* Soft pastry crust separator */
+  --color-border-light: #F2ECE0;
+  
+  --color-whatsapp: #25D366;
+  --color-whatsapp-hover: #1EBE5D;
+  --color-danger: #C0392B;
+  --color-danger-bg: #FDEDEC;
+  --color-success: #27AE60;
+  --color-success-bg: #E8F8F5;
+
+  /* Footer & Dark Surface Tokens */
+  --color-footer-bg: #2C1810;        /* Deep roast espresso grounding */
+  --color-footer-card: rgba(255, 255, 255, 0.06);
+  --color-footer-border: rgba(212, 163, 115, 0.22);
+
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 3px rgba(42, 23, 14, 0.04);
+  --shadow-sm: 0 4px 12px rgba(42, 23, 14, 0.06);
+  --shadow-md: 0 10px 30px rgba(42, 23, 14, 0.08);
+  --shadow-lg: 0 20px 48px rgba(42, 23, 14, 0.12);
+  --shadow-xl: 0 28px 64px rgba(42, 23, 14, 0.16);
+  --shadow-accent: 0 12px 28px rgba(200, 122, 62, 0.28);
+
+  /* Border Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition: all 0.3s ease;
+}
+
+/* Reset & Box Sizing */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-x: hidden;
+  min-height: 100vh;
+  selection-background-color: var(--color-accent-light);
+  selection-color: var(--color-primary-dark);
+}
+
+::selection {
+  background: var(--color-accent-light);
+  color: var(--color-primary-dark);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: var(--font-sans);
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* Iconify Icons Harmonized Global Styles */
+iconify-icon {
+  display: inline-block;
+  vertical-align: -0.125em;
+  line-height: 1;
+  width: 1em;
+  height: 1em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Luxury Typography Utilities */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes floatSlowReverse {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(200, 122, 62, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(200, 122, 62, 0);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes popBounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.22); }
+  75% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes ambientAura {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.float-gentle {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.float-gentle-rev {
+  animation: floatSlowReverse 5.5s ease-in-out infinite;
+}
+
+.pulse-badge {
+  animation: pulseGlow 2.5s infinite;
+}
+
+/* Card Interactive Hover Lift */
+.card-hover-lift {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(42, 23, 14, 0.09);
+  border-color: #D4A373;
+}
+
+/* Luxury 5-Star Patisserie Utilities */
+.luxury-gradient-text {
+  background: linear-gradient(135deg, #C87A3E 0%, #D4A373 50%, #AE6228 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.luxury-glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 163, 115, 0.28);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 32px rgba(42, 23, 14, 0.06);
+}
+
+.luxury-glass-dark {
+  background: rgba(36, 20, 12, 0.88);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 163, 115, 0.25);
+  border-radius: var(--radius-lg);
+  color: #FCFAF6;
+}
+
+.luxury-gold-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(200, 122, 62, 0.08);
+  border: 1px solid rgba(212, 163, 115, 0.35);
+  color: #AE6228;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* Container Utility */
+.luxury-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1rem, 3.5vw, 2.5rem);
+  padding-right: clamp(1rem, 3.5vw, 2.5rem);
+  box-sizing: border-box;
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* Iconify Icon Global Display & Sizing */
+iconify-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  fill: currentColor;
+}
+
+/* ==========================================================================
+   GLOBAL ARTISAN ANIMATIONS & MICRO-INTERACTIONS
+   ========================================================================== */
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(250%) skewX(-20deg);
+  }
+}
+
+@keyframes heartBeat {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.36) rotate(-8deg);
+  }
+  50% {
+    transform: scale(0.92) rotate(4deg);
+  }
+  75% {
+    transform: scale(1.18) rotate(-2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes countPop {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes floatGently {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulseAura {
+  0%, 100% {
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+  }
+  50% {
+    box-shadow: 0 14px 36px rgba(37, 211, 102, 0.55), 0 0 0 5px rgba(37, 211, 102, 0.16);
+  }
+}
+
+@keyframes cardCascade {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes goldBadgeGleam {
+  0%, 80%, 100% {
+    filter: brightness(1);
+  }
+  40% {
+    filter: brightness(1.18);
+  }
+}
+
+/* Utility Micro-Interaction Classes */
+.tactile-press {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease !important;
+}
+
+.tactile-press:active {
+  transform: scale(0.95) !important;
+}
+
+.float-gentle {
+  animation: floatGently 5s ease-in-out infinite;
+}
+
+.shimmer-action {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-action::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-150%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.shimmer-action:hover::after {
+  animation: shimmerSweep 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
